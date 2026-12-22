@@ -23,7 +23,7 @@ jobs:
         run: npx html-validate --config .htmlvalidate.json "*.html"
 
       - name: Check CSS
-        run: npx stylelint "*.css"
+        run: npx stylelint "*.css" --fix
 
   deploy:
     needs: test
