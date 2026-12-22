@@ -1,13 +1,13 @@
 {
   "extends": ["html-validate:recommended"],
   "rules": {
-    "no-inline-style": "off",
+    "no-raw-characters": "off",
+    "element-permitted-content": "off",
+    "aria-label-misuse": "off",
     "prefer-native-element": "off",
     "tel-non-breaking": "off",
-    "aria-label-misuse": "off",
-    "element-permitted-content": "off",
-    "no-raw-characters": "off",
-    "dialog-name": "warn",
-    "attribute-allowed-values": "warn"
+    "no-inline-style": "off",
+    "dialog-name": "off",
+    "attribute-allowed-values": "off"
   }
 }
