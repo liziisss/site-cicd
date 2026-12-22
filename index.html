@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MESTO. — Антикафе-коворкинг в Санкт-Петербурге</title>
+  <meta name="description" content="MESTO. — современное городское пространство в Санкт-Петербурге, объединяющее тихий коворкинг и уютное антикафе. Безлимитный кофе, Wi-Fi 500 Мбит/с и комфортные зоны для работы и идей.">
+
+  <!-- Open Graph для корректного превью в мессенджерах и соцсетях -->
+  <meta property="og:title" content="MESTO. — Твоё место для работы, отдыха и идей">
+  <meta property="og:description" content="Антикафе-коворкинг в Санкт-Петербурге: плати только за время, пользуйся безлимитным кофе, быстрым интернетом и продуманными зонами для фокуса или встреч.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- SEO: канонический URL, изображение превью, сайт и карточка Twitter -->
+  <link rel="canonical" href="https://mesto-spb.example/">
+  <meta property="og:site_name" content="MESTO.">
+  <meta property="og:url" content="https://mesto-spb.example/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85">
+  <meta property="og:image:alt" content="Светлый современный лофт-коворкинг MESTO. в Санкт-Петербурге">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MESTO. — Твоё место для работы, отдыха и идей">
+  <meta name="twitter:description" content="Антикафе-коворкинг в Санкт-Петербурге: безлимитный кофе, Wi-Fi 500 Мбит/с и продуманные зоны для работы и встреч.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Подключение шрифтов Manrope (основной) и Inter для выразительных заголовков с кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Внешняя таблица стилей -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Структурированные данные LocalBusiness для поисковых систем -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "MESTO.",
+    "description": "Антикафе-коворкинг в Санкт-Петербурге: безлимитный кофе, высокоскоростной Wi-Fi и комфортные зоны для работы и отдыха.",
+    "url": "https://mesto-spb.example/",
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
+    "telephone": "+7-812-000-00-00",
+    "email": "hello@mesto-spb.example",
+    "priceRange": "₽₽",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Примерная, д. 12",
+      "addressLocality": "Санкт-Петербург",
+      "addressCountry": "RU"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "23:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Ссылка для быстрого перехода к контенту с клавиатуры -->
+  <a href="#main-content" class="skip-link">Перейти к основному содержанию</a>
+
+  <!-- ========================================================================
+       1. ШАПКА САЙТА (HEADER)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="MESTO. — на главную">
+        MESTO<span class="logo-dot">.</span>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">О нас</a></li>
+          <li><a href="#space" class="nav-link">Пространство</a></li>
+          <li><a href="#features" class="nav-link">Преимущества</a></li>
+          <li><a href="#pricing" class="nav-link">Цены</a></li>
+          <li><a href="#faq" class="nav-link">Вопросы</a></li>
+          <li><a href="#contacts" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking>
+          Забронировать
+        </button>
+
+        <button
+          type="button"
+          class="burger-btn"
+          id="burger-btn"
+          aria-label="Открыть меню навигации"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Выпадающее мобильное меню -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Мобильное меню">
+    <ul class="mobile-nav-list">
+      <li><a href="#about" class="mobile-nav-link">О нас</a></li>
+      <li><a href="#space" class="mobile-nav-link">Пространство</a></li>
+      <li><a href="#features" class="mobile-nav-link">Преимущества</a></li>
+      <li><a href="#pricing" class="mobile-nav-link">Цены</a></li>
+      <li><a href="#faq" class="mobile-nav-link">Вопросы</a></li>
+      <li><a href="#contacts" class="mobile-nav-link">Контакты</a></li>
+    </ul>
+    <button type="button" class="btn btn-primary" data-open-booking>
+      Забронировать место
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       ОСНОВНОЙ КОНТЕНТ (MAIN)
+       ======================================================================== -->
+  <main id="main-content">
+
+    <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Санкт-Петербург • Антикафе & Коворкинг
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Твоё <span class="hero-highlight">место</span> для работы, отдыха и идей
+          </h1>
+
+          <p class="hero-desc">
+            Городское пространство нового формата в Петербурге: плати только за время пребывания, а безлимитный спешелти-кофе, быстрый интернет и продуманные зоны для глубокого фокуса или тёплых встреч уже включены.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-booking>
+              Забронировать место
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <a href="#about" class="btn btn-secondary">Узнать больше</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Ежедневно 09:00 — 23:00</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              </svg>
+              <span>Кофе, чай и снеки без ограничений</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="hero-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+              alt="Светлый современный лофт-коворкинг MESTO. с деревянными столами, индустриальными светильниками и живыми растениями"
+              loading="eager"
+              fetchpriority="high"
+              onerror="this.src='https://placehold.co/900x960/1C1D20/C8FF00?text=MESTO.+SPB'"
+            >
+            <div class="hero-status-card" aria-label="Статус пространства в реальном времени">
+              <div class="status-live">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Свободных мест сейчас: <strong>14</strong></span>
+              </div>
+              <span class="status-badge">Wi-Fi 500 Мбит/с</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. О ПРОСТРАНСТВЕ (#about) -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-images reveal">
+          <div class="about-img-card about-img-tall">
+            <img
+              src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+              alt="Рабочая зона с минималистичными столами и эргономичными креслами"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x800/E8E7E2/1C1D20?text=Quiet+Zone'"
+            >
+          </div>
+          <div class="about-img-card about-img-offset">
+            <img
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+              alt="Уютный кофе-поинт и барная стойка антикафе MESTO."
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x740/1C1D20/F7F6F2?text=Coffee+Point'"
+            >
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <div class="eyebrow">О пространстве</div>
+          <h2 id="about-heading">Баланс продуктивного офиса и тёплой гостиной</h2>
+          <p>
+            <strong>MESTO.</strong> создано для тех, кому тесно в шумных кофейнях и скучно в строгих бизнес-центрах. Мы объединили дисциплину современного коворкинга с лёгкой атмосферой петербургского антикафе.
+          </p>
+          <p>
+            Здесь можно сфокусироваться на коде или дипломе в тихом зале, провести мозговой штурм с командой у маркерной доски, а вечером переключиться на настольные игры, книги и беседы за чашкой свежесваренного фильтр-кофе.
+          </p>
+
+          <div class="about-tags" aria-label="Форматы использования пространства">
+            <span class="about-tag">Для работы и фриланса</span>
+            <span class="about-tag">Для учёбы и сессий</span>
+            <span class="about-tag">Для встреч с друзьями</span>
+            <span class="about-tag">Для отдыха и перезагрузки</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number"><span>350</span> м²</div>
+              <div class="stat-label">Продуманного пространства с высокими потолками</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number"><span>2</span> зоны</div>
+              <div class="stat-label">Quiet для тишины и Lounge для общения</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number"><span>0 ₽</span></div>
+              <div class="stat-label">За кофе, листовой чай, снеки и печать</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ПРЕИМУЩЕСТВА (#features) -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Преимущества</div>
+          <h2 id="features-heading">Всё уже готово к вашему приходу</h2>
+          <p class="section-lead">
+            Мы продумали каждую деталь — от угла наклона спинки кресла до стабильности резервного интернет-канала, чтобы ничто не отвлекало от главного.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Карточка 1 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Удобные рабочие места</h3>
+            <p>Широкие дубовые столешницы, анатомические кресла с поддержкой поясницы и мягкий бестеневой свет 4000K для комфортной работы без усталости глаз.</p>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+            </div>
+            <h3>Высокоскоростной Wi-Fi</h3>
+            <p>Стабильный оптоволоконный интернет до 500 Мбит/с с бесшовным роумингом по всему залу и выделенным резервным каналом для созвонов и стримов.</p>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3>Кофе, чай и снеки</h3>
+            <p>Зерновой спешелти-кофе из профессиональной кофемашины, коллекция листового чая, альтернативное молоко, печенье, орехи и сезонные фрукты без доплат.</p>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"></path>
+                <path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"></path>
+                <path d="M4 18v2"></path>
+                <path d="M20 18v2"></path>
+              </svg>
+            </div>
+            <h3>Комфортные зоны отдыха</h3>
+            <p>Мягкие велюровые диваны, бескаркасные пуфы, стеллаж с современной литературой по дизайну и бизнесу, а также коллекция настольных игр для вечера.</p>
+          </article>
+
+          <!-- Карточка 5 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v6"></path>
+                <path d="M6 8h12"></path>
+                <path d="M8 8v5a4 4 0 0 0 8 0V8"></path>
+                <line x1="12" y1="17" x2="12" y2="22"></line>
+              </svg>
+            </div>
+            <h3>Розетки и оборудование</h3>
+            <p>Блок розеток 220V и быстрая зарядка USB-C у каждого посадочного места. В свободном доступе: внешние 27" мониторы, МФУ для печати, сканер и флипчарты.</p>
+          </article>
+
+          <!-- Карточка 6 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Встречи и мероприятия</h3>
+            <p>Звукоизолированная переговорная с 4K-экраном для созвонов и трансформируемый лекторий до 35 человек для митапов, воркшопов и книжных клубов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. АТМОСФЕРА И ИНТЕРЬЕР — ГАЛЕРЕЯ (#space) -->
+    <section class="section section-dark" id="space" aria-labelledby="space-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Атмосфера и интерьер
+          </div>
+          <h2 id="space-heading">Индустриальная эстетика с характером Петербурга</h2>
+          <p class="section-lead">
+            Фактурный архитектурный бетон, тёплый натуральный дуб, матовый чёрный металл, панорамные окна в пол и десятки живых растений. Нажмите на любое фото, чтобы рассмотреть детали.
+          </p>
+        </div>
+
+        <div class="bento-gallery">
+          <!-- Фото 1 -->
+          <figure
+            class="gallery-item reveal"
+            tabindex="0"
+            role="button"
+            aria-label="Открыть фото: Тихая рабочая зона"
+            data-lightbox-src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1400&q=85"
+            data-lightbox-title="Тихая рабочая зона — пространство для глубокого фокуса"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1000&q=80"
+              alt="Просторная тихая рабочая зона с длинными деревянными столами и панорамными окнами"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/900x600/26282C/C8FF00?text=Quiet+Work+Zone'"
+            >
+            <span class="gallery-zoom-hint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </span>
+            <figcaption class="gallery-overlay">
+              <span class="gallery-zone-tag">Quiet Zone</span>
+              <span class="gallery-caption">Тихая рабочая зона</span>
+            </figcaption>
+          </figure>
+
+          <!-- Фото 2 -->
+          <figure
+            class="gallery-item reveal"
+            tabindex="0"
+            role="button"
+            aria-label="Открыть фото: Кофе-поинт и бар"
+            data-lightbox-src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=85"
+            data-lightbox-title="Кофе-поинт — свежеобжаренный спешелти-кофе и снеки 24/7"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+              alt="Кофе-поинт с чашкой свежего капучино в коворкинге MESTO."
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x400/26282C/F7F6F2?text=Coffee+Point'"
+            >
+            <span class="gallery-zoom-hint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </span>
+            <figcaption class="gallery-overlay">
+              <span class="gallery-zone-tag">All Inclusive</span>
+              <span class="gallery-caption">Кофе-поинт</span>
+            </figcaption>
+          </figure>
+
+          <!-- Фото 3 -->
+          <figure
+            class="gallery-item reveal"
+            tabindex="0"
+            role="button"
+            aria-label="Открыть фото: Лаунж-пространство"
+            data-lightbox-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+            data-lightbox-title="Лаунж-пространство — мягкие диваны для отдыха, чтения и неформального общения"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+              alt="Уютная лаунж-зона с диванами, тёплой подсветкой и растениями"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x400/26282C/F7F6F2?text=Lounge+Area'"
+            >
+            <span class="gallery-zoom-hint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </span>
+            <figcaption class="gallery-overlay">
+              <span class="gallery-zone-tag">Relax & Talk</span>
+              <span class="gallery-caption">Лаунж-пространство</span>
+            </figcaption>
+          </figure>
+
+          <!-- Фото 4 -->
+          <figure
+            class="gallery-item reveal"
+            tabindex="0"
+            role="button"
+            aria-label="Открыть фото: Переговорная комната"
+            data-lightbox-src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1400&q=85"
+            data-lightbox-title="Переговорная комната — стеклянная капсула со звукоизоляцией для командных встреч"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&q=80"
+              alt="Современная переговорная со стеклянной перегородкой и большим столом"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/700x400/26282C/F7F6F2?text=Meeting+Room'"
+            >
+            <span class="gallery-zoom-hint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </span>
+            <figcaption class="gallery-overlay">
+              <span class="gallery-zone-tag">Team & Calls</span>
+              <span class="gallery-caption">Переговорная</span>
+            </figcaption>
+          </figure>
+
+          <!-- Фото 5 -->
+          <figure
+            class="gallery-item reveal"
+            tabindex="0"
+            role="button"
+            aria-label="Открыть фото: Зона мини-офисов и лектория"
+            data-lightbox-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85"
+            data-lightbox-title="Лекторий и командная зона — место для воркшопов и совместных проектов"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+              alt="Командная работа резидентов за общим столом в светлом лофте"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/700x400/26282C/F7F6F2?text=Community+Hub'"
+            >
+            <span class="gallery-zoom-hint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </span>
+            <figcaption class="gallery-overlay">
+              <span class="gallery-zone-tag">Events & Teams</span>
+              <span class="gallery-caption">Зона для команд и ивентов</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ЦЕНЫ И ТАРИФЫ (#pricing) -->
+    <!-- ВНИМАНИЕ: Все цены ниже являются демонстрационными и легко редактируются в разметке -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Цены и тарифы</div>
+          <h2 id="pricing-heading">Прозрачные условия без скрытых доплат</h2>
+          <p class="section-lead">
+            Выбирайте удобный формат: заглянуть на пару часов между парами или оформить безлимитный резидентский доступ на целый месяц.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Тариф 1: Почасовое посещение -->
+          <article class="price-card reveal">
+            <h3 class="price-title">Почасовое посещение</h3>
+            <p class="price-subtitle">Идеально для короткой задачи, встречи или отдыха</p>
+
+            <!-- Демо-цена: измените значение внутри .price-amount при необходимости -->
+            <div class="price-amount">240 ₽ <span class="price-period">/ первый час</span></div>
+            <p class="price-note">Далее 3.5 ₽ / минута (поминутная тарификация)</p>
+
+            <ul class="price-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Свободное место в общей или лаунж-зоне</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Безлимитный зерновой кофе, чай и снеки</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Высокоскоростной Wi-Fi 500 Мбит/с</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Доступ к настольным играм и библиотеке</span>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-secondary" data-open-booking data-tariff="Почасовое посещение (240 ₽/час)">
+              Выбрать тариф
+            </button>
+          </article>
+
+          <!-- Тариф 2: Дневной тариф (Популярный) -->
+          <article class="price-card featured reveal">
+            <span class="popular-badge">Популярный выбор</span>
+            <h3 class="price-title">Дневной тариф</h3>
+            <p class="price-subtitle">Полный день продуктивной работы без контроля времени</p>
+
+            <!-- Демо-цена: измените значение внутри .price-amount при необходимости -->
+            <div class="price-amount">990 ₽ <span class="price-period">/ весь день</span></div>
+            <p class="price-note">Безлимитный доступ с 09:00 до 23:00 (стоп-чек)</p>
+
+            <ul class="price-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Всё, что входит в почасовой тариф</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Доступ в тихую зону Quiet Zone с мониторами</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>1 час бронирования переговорной комнаты</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Свободный вход и выход в течение дня</span>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-primary" data-open-booking data-tariff="Дневной тариф (990 ₽/день)">
+              Выбрать тариф
+            </button>
+          </article>
+
+          <!-- Тариф 3: Абонемент -->
+          <article class="price-card reveal">
+            <h3 class="price-title">Абонемент на месяц</h3>
+            <p class="price-subtitle">Для фрилансеров, удалёнщиков и постоянных резидентов</p>
+
+            <!-- Демо-цена: измените значение внутри .price-amount при необходимости -->
+            <div class="price-amount">11 900 ₽ <span class="price-period">/ 30 дней</span></div>
+            <p class="price-note">Всего ~396 ₽ в день при ежедневном посещении</p>
+
+            <ul class="price-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Безлимитный доступ 7 дней в неделю</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Персональный локер для ноутбука и вещей</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Печать и сканирование документов без лимитов</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>Скидка 30% на аренду лектория и переговорной</span>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-dark" data-open-booking data-tariff="Абонемент на месяц (11 900 ₽)">
+              Выбрать тариф
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ЧАСТЫЕ ВОПРОСЫ (FAQ) -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Частые вопросы</div>
+          <h2 id="faq-heading">Отвечаем на главное</h2>
+          <p class="section-lead">
+            Собрали вопросы, которые чаще всего задают перед первым визитом в MESTO. Если не нашли ответ — напишите нам, и администратор поможет.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <!-- Вопрос 1 -->
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-answer-1">
+                <span class="faq-question-text">Нужно ли бронировать место заранее?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-trigger-1">
+              <div class="faq-answer-inner">
+                <p>Бронировать заранее не обязательно — в будние дни до 16:00 места обычно есть в наличии. Однако в вечернее время, по выходным и во время городских мероприятий зал заполняется быстро, поэтому рекомендуем оформить бронь через форму на сайте. Бронирование бесплатное, а место закрепляется за вами на 20 минут от указанного времени прихода.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вопрос 2 -->
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-answer-2">
+                <span class="faq-question-text">Как работает оплата и тарификация?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-trigger-2">
+              <div class="faq-answer-inner">
+                <p>Мы работаем по принципу антикафе: вы платите только за время пребывания. Первый час — 240 ₽, далее стоимость рассчитывается поминутно по 3.5 ₽. Есть дневной тариф за 990 ₽ и абонемент на месяц за 11 900 ₽. Оплатить можно картой, наличными или через СБП, а стоп-чек формируется автоматически при выходе.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вопрос 3: ответ намеренно длинный, чтобы проверить полное раскрытие высоты -->
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-answer-3">
+                <span class="faq-question-text">Что входит в стоимость посещения?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-trigger-3">
+              <div class="faq-answer-inner">
+                <p>В стоимость любого тарифа уже включено всё необходимое для комфортной работы и отдыха: безлимитный зерновой спешелти-кофе из профессиональной кофемашины, большая коллекция листового чая, альтернативное молоко, сезонные фрукты, печенье и орехи. Дополнительно без доплат доступны высокоскоростной Wi-Fi до 500 Мбит/с с резервным каналом, блоки розеток и зарядки USB-C у каждого места, внешние мониторы, МФУ для печати и сканирования, маркерные доски и флипчарты, а также настольные игры и библиотека.</p>
+                <p>Отдельно оплачиваются только аренда переговорной сверх включённого в тариф времени и позиции из барной карты, например авторские лимонады и десерты. Всё остальное — включая кофе, чай, снеки, печать и оборудование — уже входит в тариф, поэтому почасовое посещение не превращается в череду доплат.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вопрос 4 -->
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-answer-4">
+                <span class="faq-question-text">Есть ли тихая зона для созвонов и встреч?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-trigger-4">
+              <div class="faq-answer-inner">
+                <p>Да. В MESTO. две основные зоны: тихая Quiet Zone для глубокой работы и созвонов и Lounge для неформального общения, настольных игр и отдыха. Для командных встреч предусмотрена звукоизолированная переговорная с 4K-экраном, а для больших групп — трансформируемый лекторий до 35 человек.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вопрос 5 -->
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-answer-5">
+                <span class="faq-question-text">Можно ли прийти со своим ноутбуком и работать весь день?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-trigger-5">
+              <div class="faq-answer-inner">
+                <p>Конечно. Приходите с собственным ноутбуком или другим устройством — у каждого рабочего места есть розетка 220V и быстрая зарядка USB-C. Для полного дня удобнее всего дневной тариф или абонемент: вы можете свободно входить и выходить в течение дня, а при необходимости — оставить вещи в персональном локере.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вопрос 6 -->
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" id="faq-trigger-6" aria-expanded="false" aria-controls="faq-answer-6">
+                <span class="faq-question-text">Можно ли провести у вас мероприятие или съёмку?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-trigger-6">
+              <div class="faq-answer-inner">
+                <p>Да, мы проводим митапы, воркшопы, книжные клубы, дни рождения и камерные фотосессии. Лекторий вмещает до 35 человек, а переговорная подойдёт для небольших команд. Условия и доступные слоты уточняйте у администратора через контакты в подвале сайта.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ПРИЗЫВ К ДЕЙСТВИЮ (CTA) -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-content">
+            <h2 id="cta-heading" class="cta-title">Найди своё <span>MESTO.</span></h2>
+            <p class="cta-text">
+              Забронируйте стол или место в лаунже за 30 секунд. Мы подготовим розетку, настроим Wi-Fi и сварим свежий эспрессо к вашему приходу.
+            </p>
+          </div>
+          <div class="cta-action">
+            <button type="button" class="btn btn-primary" data-open-booking>
+              Забронировать посещение
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       8. КОНТАКТЫ И ПОДВАЛ САЙТА (FOOTER)
+       ======================================================================== -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Колонка 1: Бренд и соцсети -->
+        <div>
+          <a href="#" class="footer-logo">MESTO<span>.</span></a>
+          <p class="footer-about">
+            Городское антикафе-коворкинг в Санкт-Петербурге. Пространство для продуктивной работы, смелых идей и комфортного отдыха.
+          </p>
+          <!-- Ссылки-заглушки на соцсети -->
+          <div class="social-links" aria-label="Социальные сети MESTO.">
+            <a href="#contacts" class="social-link" data-demo-link="Telegram-канал MESTO.">
+              Telegram
+            </a>
+            <a href="#contacts" class="social-link" data-demo-link="Сообщество ВКонтакте MESTO.">
+              ВКонтакте
+            </a>
+          </div>
+        </div>
+
+        <!-- Колонка 2: Контакты и адрес-заглушка -->
+        <div>
+          <h3 class="footer-heading">Контакты</h3>
+          <ul class="contact-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <!-- Адрес-заглушка для замены -->
+              <span>г. Санкт-Петербург, ул. Примерная, д. 12, лофт-квартал (5 мин. от метро) [замените адрес]</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Ежедневно с 09:00 до 23:00</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <!-- Телефон-заглушка -->
+              <a href="tel:+78120000000">+7 (812) 000-00-00 [демо]</a>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <!-- Email-заглушка -->
+              <a href="mailto:hello@mesto-spb.example">hello@mesto-spb.example</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Колонка 3: Быстрая навигация -->
+        <div>
+          <h3 class="footer-heading">Навигация</h3>
+          <ul class="footer-nav">
+            <li><a href="#about">О пространстве</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#space">Интерьер и зоны</a></li>
+            <li><a href="#pricing">Цены и абонементы</a></li>
+            <li><a href="#contacts" data-open-booking>Забронировать место</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 MESTO. Антикафе-коворкинг в Санкт-Петербурге. Все права защищены.</p>
+        <p id="demo-toast" aria-live="polite" style="color: var(--color-accent);"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ
+       ======================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-heading"
+  >
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="close-booking-btn" aria-label="Закрыть окно бронирования">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Контейнер формы -->
+      <div id="booking-form-view">
+        <h2 id="modal-heading" class="modal-title">Забронировать место</h2>
+        <p class="modal-subtitle">Заполните короткую форму — администратор закрепит за вами комфортное рабочее место.</p>
+
+        <form id="booking-form" novalidate>
+          <!-- Поле: Имя -->
+          <div class="form-group">
+            <label for="guest-name" class="form-label">Ваше имя <span>*</span></label>
+            <input
+              type="text"
+              id="guest-name"
+              name="name"
+              class="form-control"
+              placeholder="Например, Алексей"
+              autocomplete="name"
+              aria-describedby="error-name"
+              required
+            >
+            <p class="error-message" id="error-name">Пожалуйста, укажите ваше имя (минимум 2 символа).</p>
+          </div>
+
+          <!-- Поле: Телефон -->
+          <div class="form-group">
+            <label for="guest-phone" class="form-label">Телефон для связи <span>*</span></label>
+            <input
+              type="tel"
+              id="guest-phone"
+              name="phone"
+              class="form-control"
+              placeholder="+7 (999) 000-00-00"
+              autocomplete="tel"
+              aria-describedby="error-phone"
+              required
+            >
+            <p class="error-message" id="error-phone">Введите корректный номер телефона (минимум 10 цифр).</p>
+          </div>
+
+          <!-- Поле: Желаемая дата -->
+          <div class="form-group">
+            <label for="visit-date" class="form-label">Желаемая дата посещения <span>*</span></label>
+            <input
+              type="date"
+              id="visit-date"
+              name="date"
+              class="form-control"
+              aria-describedby="error-date"
+              required
+            >
+            <p class="error-message" id="error-date">Выберите корректную дату (не ранее сегодняшнего дня).</p>
+          </div>
+
+          <!-- Поле: Выбор тарифа -->
+          <div class="form-group">
+            <label for="tariff-select" class="form-label">Тариф</label>
+            <select id="tariff-select" name="tariff" class="form-control">
+              <option value="Почасовое посещение (240 ₽/час)">Почасовое посещение — 240 ₽ / час</option>
+              <option value="Дневной тариф (990 ₽/день)" selected>Дневной тариф — 990 ₽ / весь день</option>
+              <option value="Абонемент на месяц (11 900 ₽)">Абонемент на месяц — 11 900 ₽</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+            Подтвердить бронь
+          </button>
+
+          <p class="form-privacy">
+            Нажимая кнопку, вы соглашаетесь с правилами посещения пространства MESTO.
+          </p>
+        </form>
+      </div>
+
+      <!-- Экран подтверждения заявки (без перезагрузки страницы) -->
+      <div class="booking-success" id="booking-success-view" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="modal-title" style="padding-right: 0;">Место забронировано!</h2>
+        <p class="modal-subtitle" style="margin-bottom: 0;">Ждём вас в MESTO. в Санкт-Петербурге.</p>
+
+        <div class="success-details" id="booking-summary"></div>
+
+        <button type="button" class="btn btn-dark" id="reset-booking-btn" style="width: 100%;">
+          Отлично, закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ЛАЙТБОКС ДЛЯ ПРОСМОТРА ФОТОГРАФИЙ ИНТЕРЬЕРА
+       ======================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="modal-dialog lightbox-dialog">
+      <button type="button" class="modal-close lightbox-close" id="close-lightbox-btn" aria-label="Закрыть фотографию">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img src="" alt="" id="lightbox-img" class="lightbox-img">
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" style="font-weight: 600; font-size: 0.98rem;"></p>
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking>Забронировать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: ИНТЕРАКТИВНОСТЬ, ВАЛИДАЦИЯ, ДОСТУПНОСТЬ
+       ======================================================================== -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
