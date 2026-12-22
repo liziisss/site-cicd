@@ -20,7 +20,7 @@ jobs:
         run: npm install --no-save html-validate stylelint stylelint-config-standard
 
       - name: Check HTML
-        run: npx html-validate "*.html"
+        run: npx html-validate --config .htmlvalidate.json "*.html"
 
       - name: Check CSS
         run: npx stylelint "*.css"
