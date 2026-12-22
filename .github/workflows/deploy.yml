@@ -10,7 +10,23 @@ permissions:
   id-token: write
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install linters
+        run: npm install --no-save html-validate stylelint stylelint-config-standard
+
+      - name: Check HTML
+        run: npx html-validate "*.html"
+
+      - name: Check CSS
+        run: npx stylelint "*.css"
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages
