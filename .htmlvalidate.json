@@ -1,13 +1,7 @@
 {
-  "extends": ["html-validate:recommended"],
+  "extends": ["stylelint-config-standard"],
   "rules": {
-    "no-raw-characters": "off",
-    "element-permitted-content": "off",
-    "aria-label-misuse": "off",
-    "prefer-native-element": "off",
-    "tel-non-breaking": "off",
-    "no-inline-style": "off",
-    "dialog-name": "off",
-    "attribute-allowed-values": "off"
+    "no-descending-specificity": null,
+    "property-no-vendor-prefix": null
   }
 }
